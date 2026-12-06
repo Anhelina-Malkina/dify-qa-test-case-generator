@@ -13,9 +13,24 @@
 
 **▶️ Live Demo:** ссылка на приложение — в блоке **About** справа.
 
-Проверено на веб-авторизации и на мобильной игре (подключение Facebook за гемы).
+Проверено на требованиях для веб-авторизации и для мобильной игры. Пример для игры:
 
+**Требования к фиче "Подключение Facebook за гемы" → тест-кейсы**
 ![Требования из геймдева → тест-кейсы](screenshots/run_facebook.png)
+
+> [!TIP]
+> Ниже приведены результаты для полных и неполных требований.
+
+<details>
+<summary><b>Нажмите, чтобы раскрыть</b></summary>
+
+<br>
+
+| Полные требования → тест-кейсы | Неполные требования → вопросы к аналитику |
+|---|---|
+| ![Полные требования](screenshots/run_complete.png) | ![Неполные требования](screenshots/run_incomplete.png) |
+
+</details>
 
 ## Как устроен пайплайн
 
@@ -44,7 +59,7 @@ flowchart LR
 | 6 | Generate Test Cases | LLM | Генерирует тест-кейсы по замаскированным требованиям → [промпт](prompts/generate_test_cases.md) |
 | 7 | Review Test Cases | LLM | AI-ревью: покрытие, граничные значения, «один кейс — одна проверка» → [промпт](prompts/review_test_cases.md) |
 | 8 | Convert to JSON | LLM | Преобразует кейсы после ревью в JSON и выставляет приоритет → [промпт](prompts/convert_to_json.md) |
-| 9 | Validate JSON | Code (Python) | Снимает обёртку ```` ```json ````, парсит JSON, проверяет поля, типы и значения `priority` → [код](code/validate_json.py) |
+| 9 | Validate JSON | Code (Python) | Снимает обёртку ```` ```json ````, парсит JSON, проверяет наличие и типы полей, включая `priority` → [код](code/validate_json.py) |
 | 10 | Is JSON Valid? | If/Else | `is_valid` is `true` |
 | 11 | Final Test Cases | Output | Сообщение о PII, `test_cases` (Array[Object]), `test_cases_count` |
 | 12 | JSON Error | Output | `error_message` и исходный ответ модели `raw_output` |
@@ -66,7 +81,7 @@ flowchart LR
 
 **Через веб-приложение.** Ссылка — в блоке About. Вставить требования, выбрать платформу и язык, нажать «Выполнить».
 
-**В своём Dify.** Studio → Create → Import DSL → выбрать [`workflow.yml`](workflow.yml). Нужен подключённый провайдер Gemini (или заменить модель в четырёх LLM-узлах).
+**В своём Dify.** Studio → Create → Import DSL (или Import App) → выбрать [`workflow.yml`](workflow.yml). Нужен подключённый провайдер Gemini (или заменить модель в четырёх LLM-узлах).
 
 Примеры входных данных — в папке [`examples`](examples/).
 
@@ -78,17 +93,6 @@ flowchart LR
 | 2 | [Неполные требования](examples/requirements_incomplete.txt) | Остановка на проверке полноты | ✅ `STATUS: INCOMPLETE`, отчёт с вопросами, генерация не запускалась, пароль замаскирован |
 | 3 | [Подключение Facebook в мобильной игре](examples/requirements_facebook_connect.txt) | Переиспользуемость на другой предметной области | ✅ 9–11 тест-кейсов с приоритетами → [результат](examples/result_facebook_test_cases.json) |
 | 4 | Запуск только Validate JSON со сломанным JSON (кейс без полей) | Ветка ошибки | ✅ `is_valid: false`, перечислены отсутствующие поля |
-
-<details>
-<summary>Скриншоты</summary>
-
-**Полные требования → тест-кейсы**
-![Полные требования](screenshots/run_complete.png)
-
-**Неполные требования → отчёт о недостающих данных**
-![Неполные требования](screenshots/run_incomplete.png)
-
-</details>
 
 ## Наблюдения
 
