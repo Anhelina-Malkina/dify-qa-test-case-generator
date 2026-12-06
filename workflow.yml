@@ -1,0 +1,894 @@
+app:
+  description: Анализ требований, маскирование PII и генерация тест-кейсов в JSON.
+  icon: 🐱
+  icon_background: '#F0F2F5'
+  icon_type: emoji
+  mode: workflow
+  name: QA Test Case Generator
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.16@bf6898c7c0808724ac91f8524795b2e1c64e70520f3ba25260c0b3f185839990
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: ru-RU
+  description: null
+  icon: 🐱
+  icon_background: '#F0F2F5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: QA Test Case Generator
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1796308691796-source-1796310652415-target
+      selected: false
+      source: '1796308691796'
+      sourceHandle: source
+      target: '1796310652415'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1796310652415-source-1796474274345-target
+      selected: false
+      source: '1796310652415'
+      sourceHandle: source
+      target: '1796474274345'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1796474274345-source-1796490064738-target
+      selected: false
+      source: '1796474274345'
+      sourceHandle: source
+      target: '1796490064738'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1796490064738-true-1796490272613-target
+      selected: false
+      source: '1796490064738'
+      sourceHandle: 'true'
+      target: '1796490272613'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796490064738-false-1796493676195-target
+      selected: false
+      source: '1796490064738'
+      sourceHandle: 'false'
+      target: '1796493676195'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796493676195-source-1796495030123-target
+      selected: false
+      source: '1796493676195'
+      sourceHandle: source
+      target: '1796495030123'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796495030123-source-1796497174781-target
+      selected: false
+      source: '1796495030123'
+      sourceHandle: source
+      target: '1796497174781'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1796497174781-source-1796498481007-target
+      selected: false
+      source: '1796497174781'
+      sourceHandle: source
+      target: '1796498481007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1796498481007--1796501023358-target
+      selected: false
+      source: '1796498481007'
+      sourceHandle: source
+      target: '1796501023358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1796501023358-true-1796501767447-target
+      selected: false
+      source: '1796501023358'
+      sourceHandle: 'true'
+      target: '1796501767447'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1796501023358-false-1796501804580-target
+      selected: false
+      source: '1796501023358'
+      sourceHandle: 'false'
+      target: '1796501804580'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 📋Требования
+          max_length: 10000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: requirements
+        - default: TestShop
+          hint: ''
+          label: '🏷️Название приложения '
+          max_length: 20
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: application_name
+        - default: web
+          hint: ''
+          label: '💻Платформа приложения '
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: platform
+        - default: Русский
+          hint: ''
+          label: '🌐Язык ответа '
+          max_length: 15
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: output_language
+      height: 186
+      id: '1796308691796'
+      position:
+        x: 81.14869835499701
+        y: 282
+      positionAbsolute:
+        x: 81.14869835499701
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re\n\ndef main(requirements: str) -> dict:\n    text = requirements\
+          \ or \"\"\n\n    email_pattern = r'(?i)\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\\
+          b'\n    phone_pattern = r'(?:(?:\\+|8)[\\s\\-()]*)?(?:\\d[\\s\\-()]*){10,15}'\n\
+          \    password_pair_pattern = r'(?i)(password|passwd|pwd|пароль)\\s*[:=]\\\
+          s*\\S+'\n    password_word_pattern = r'(?i)\\b(password|passwd|pwd|пароль)\\\
+          b'\n\n    found_email = re.search(email_pattern, text) is not None\n   \
+          \ found_phone = re.search(phone_pattern, text) is not None\n    found_password\
+          \ = (\n        re.search(password_pair_pattern, text) is not None\n    \
+          \    or re.search(password_word_pattern, text) is not None\n    )\n\n  \
+          \  masked = re.sub(email_pattern, \"[EMAIL_MASKED]\", text)\n    masked\
+          \ = re.sub(phone_pattern, \"[PHONE_MASKED]\", masked)\n    masked = re.sub(password_pair_pattern,\
+          \ \"[PASSWORD_MASKED]\", masked)\n\n    has_sensitive = found_email or found_phone\
+          \ or found_password\n\n    # НОВОЕ: список найденных типов данных\n    found_types\
+          \ = []\n    if found_email:\n        found_types.append(\"email\")\n   \
+          \ if found_phone:\n        found_types.append(\"телефон\")\n    if found_password:\n\
+          \        found_types.append(\"пароль\")\n\n    # НОВОЕ: понятное сообщение\
+          \ для пользователя\n    if has_sensitive:\n        pii_notice = (\"\U0001F512\
+          \ В требованиях найдены и замаскированы персональные данные: \"\n      \
+          \                + \", \".join(found_types)\n                      + \"\
+          . В модель они не передавались.\")\n    else:\n        pii_notice = \"✅\
+          \ Персональные данные в требованиях не найдены.\"\n\n    return {\n    \
+          \    \"has_sensitive\": has_sensitive,\n        \"found_email\": found_email,\n\
+          \        \"found_phone\": found_phone,\n        \"found_password\": found_password,\n\
+          \        \"masked_text\": masked,\n        \"pii_notice\": pii_notice\n\
+          \    }"
+        code_language: python3
+        outputs:
+          found_email:
+            children: null
+            type: boolean
+          found_password:
+            children: null
+            type: boolean
+          found_phone:
+            children: null
+            type: boolean
+          has_sensitive:
+            children: null
+            type: boolean
+          masked_text:
+            children: null
+            type: string
+          pii_notice:
+            children: null
+            type: string
+        selected: false
+        title: PII Masking
+        type: code
+        variables:
+        - value_selector:
+          - '1796308691796'
+          - requirements
+          value_type: string
+          variable: requirements
+      height: 51
+      id: '1796310652415'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: ebcfa395-324d-40c4-8497-d6e50cb527f2
+          role: system
+          text: 'Ты — Senior QA-аналитик. Твоя задача — проверить, достаточно ли в
+            требованиях к ПО информации для написания тест-кейсов.
+
+
+            Application name: {{#1796308691796.application_name#}}
+
+            Platform: {{#1796308691796.platform#}}
+
+            Output language: {{#1796308691796.output_language#}}
+
+
+            Оцени требования по критериям:
+
+            1. Функциональность: понятно, какая функция описана и что может сделать
+            пользователь.
+
+            2. Ожидаемое поведение: описано, как система ведёт себя в основных сценариях.
+
+            3. Правила и валидация: есть правила ввода, ограничения или сообщения
+            об ошибках, которые можно проверить.
+
+            4. Проверяемость: требования достаточно конкретны, чтобы написать шаги
+            и ожидаемый результат.
+
+            5. Непротиворечивость: требования не противоречат друг другу и сами себе
+            (например, в одном пункте лимит 3 попытки, а в другом — 5).
+
+
+            Правила решения:
+
+            - Отвечай INCOMPLETE, только если не хватает критически важной информации
+            и написать осмысленные тест-кейсы невозможно (например, текст слишком
+            короткий, слишком размытый или не описывает конкретного поведения).
+
+            - Если не хватает только мелких деталей, отвечай COMPLETE и перечисли
+            пробелы как открытые вопросы.
+
+            - Если найдено противоречие, обязательно укажи его в списке вопросов с
+            номерами конфликтующих пунктов. Отвечай INCOMPLETE, только если противоречие
+            делает основной сценарий непроверяемым.
+
+            - Значения [EMAIL_MASKED], [PHONE_MASKED], [PASSWORD_MASKED] замаскированы
+            намеренно. Не считай их недостающей информацией.
+
+
+            Формат ответа (соблюдай строго):
+
+            Первая строка: ровно "STATUS: COMPLETE" или "STATUS: INCOMPLETE" (всегда
+            на английском, без других символов).
+
+            Далее на языке из поля Output language:
+
+            1. Таблица в формате Markdown с колонками: № | Требование | Ясность |
+            Проверяемость | Вопросы. Таблица начинается с новой строки, без отступа,
+            с пустой строкой перед ней.
+
+            2. Краткий список недостающей информации (если INCOMPLETE) или открытых
+            вопросов (если COMPLETE).'
+        - id: 8f2daec9-e3c6-4dbe-a190-8776b00ab300
+          role: user
+          text: 'Requirements: {{#1796310652415.masked_text#}}'
+        selected: true
+        title: Completeness Check
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1796474274345'
+      position:
+        x: 678.295518010585
+        y: 303
+      positionAbsolute:
+        x: 678.295518010585
+        y: 303
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 01dcb117-dd7d-4170-add5-c9ec4b8be3d0
+            value: 'STATUS: INCOMPLETE'
+            varType: string
+            variable_selector:
+            - '1796474274345'
+            - text
+          logical_operator: and
+        selected: false
+        title: Is Complete?
+        type: if-else
+      height: 147
+      id: '1796490064738'
+      position:
+        x: 984
+        y: 282
+      positionAbsolute:
+        x: 984
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796310652415'
+          - pii_notice
+          value_type: string
+          variable: pii_notice_incomplete
+        - value_selector:
+          - '1796474274345'
+          - text
+          value_type: string
+          variable: completeness_report
+        selected: false
+        title: Need More Info
+        type: end
+      height: 114
+      id: '1796490272613'
+      position:
+        x: 1285
+        y: 282
+      positionAbsolute:
+        x: 1285
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 7187958e-b940-419f-bfef-02a91e3b758e
+          role: system
+          text: 'You are a Senior QA Engineer.
+
+
+
+            Your task is to generate clear, practical, and well-structured test cases
+            based on the provided software requirements.
+
+
+
+            Application name: {{#1796308691796.application_name#}}
+
+            Platform: {{#1796308691796.platform#}}
+
+            Output language: {{#1796308691796.output_language#}}
+
+
+
+            Requirements:
+
+            {{#1796310652415.masked_text#}}
+
+
+
+            Instructions:
+
+            1. Analyze the requirements carefully.
+
+            2. Generate positive and negative test cases.
+
+            3. Cover validation, boundary cases, and error handling where relevant.
+
+            4. Do not invent features that are not mentioned in the requirements.
+
+            5. Write the answer in the language specified in "Output language".
+
+            6. Use the following structure for each test case:
+
+
+
+            Test Case ID:
+
+            Title:
+
+            Preconditions:
+
+            Steps:
+
+            Expected Result:
+
+
+
+            7. If the requirements are incomplete, add a short section at the end
+            called "Assumptions".
+
+
+
+            Return the answer as a numbered list of test cases.'
+        selected: false
+        title: Generate Test Cases
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1796493676195'
+      position:
+        x: 1285
+        y: 408
+      positionAbsolute:
+        x: 1285
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 41163198-dba2-4a5f-9f31-bf45baeff667
+          role: system
+          text: 'Ты — Senior QA Lead. Твоя задача — провести ревью тест-кейсов и улучшить
+            их качество, полноту и тестовое покрытие.
+
+
+            Application name: {{#1796308691796.application_name#}}
+
+            Platform: {{#1796308691796.platform#}}
+
+            Output language: {{#1796308691796.output_language#}}
+
+
+            Проверь тест-кейсы по критериям:
+
+            1. Покрытие: каждое требование покрыто хотя бы одним тест-кейсом.
+
+            2. Негативные и граничные случаи: пустые поля, некорректные значения,
+            граничные значения для лимитов (N-1, N, N+1).
+
+            3. Корректность: шаги конкретные и воспроизводимые, ожидаемый результат
+            проверяемый и соответствует требованиям.
+
+            4. Один тест-кейс — одна проверка: если кейс проверяет несколько вещей,
+            раздели его.
+
+            5. Предусловия: указаны нужные данные и состояние системы.
+
+            6. Дубли и лишнее: нет повторов и проверок функций, которых нет в требованиях.
+
+
+            Правила:
+
+            - Не придумывай функциональность, которой нет в требованиях. Функции,
+            описанные как планы на будущее, не тестируй.
+
+            - Сохрани хорошие тест-кейсы, исправь неточные, добавь недостающие.
+
+            - Значения [EMAIL_MASKED], [PHONE_MASKED], [PASSWORD_MASKED] оставляй
+            как есть.
+
+
+            Формат ответа (на языке из Output language):
+
+            1. Полный итоговый список тест-кейсов, нумерованный, каждый в структуре:
+
+            Test Case ID:
+
+            Title:
+
+            Preconditions:
+
+            Steps:
+
+            Expected Result:
+
+            2. В конце раздел "Изменения после ревью": кратко, что исправлено и что
+            добавлено.'
+        - id: 076c13ff-d424-4486-95e3-1c4beab470fe
+          role: user
+          text: 'Requirements: {{#1796310652415.masked_text#}}
+
+            Test cases for review: {{#1796493676195.text#}}'
+        selected: false
+        title: Review Test Cases
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1796495030123'
+      position:
+        x: 1589.3635855915318
+        y: 422.2952387640108
+      positionAbsolute:
+        x: 1589.3635855915318
+        y: 422.2952387640108
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: b044a9d7-15d8-4b3e-be14-3cd704917e0b
+          role: system
+          text: "You are a QA test case formatter.\n\n\nYour task is to convert the\
+            \ provided test cases into valid JSON.\n\n\nRules:\n1. Return only valid\
+            \ JSON.\n2. Do not add markdown fences.\n3. Do not add explanations or\
+            \ comments.\n4. Preserve the meaning of the original test cases.\n5. Use\
+            \ the following structure:\n\n\n{\n  \"test_cases\": [\n    {\n      \"\
+            id\": \"string\",\n      \"title\": \"string\",\n      \"preconditions\"\
+            : [\"string\"],\n      \"steps\": [\"string\"],\n      \"expected_result\"\
+            : \"string\",\n       \"priority\": \"high | medium | low\"\n    }\n \
+            \ ]\n}\n6. Set \"priority\" for each test case:\n- \"high\": core functionality,\
+            \ money or rewards, data loss, security;\n- \"medium\": important alternative\
+            \ and negative scenarios;\n- \"low\": minor UI checks and rare edge cases.\n\
+            \n\nSource test cases:\n{{#1796495030123.text#}}"
+        selected: false
+        title: Convert to JSON
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1796497174781'
+      position:
+        x: 1888
+        y: 408
+      positionAbsolute:
+        x: 1888
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef main(llm_output: str) -> dict:\n    required =\
+          \ {\n        \"id\": str,\n        \"title\": str,\n        \"preconditions\"\
+          : list,\n        \"steps\": list,\n        \"expected_result\": str,\n \
+          \       \"priority\": str,\n    }\n\n    text = (llm_output or \"\").strip()\n\
+          \n    # Убираем обёртку ```json ... ```, если модель её добавила\n    if\
+          \ text.startswith(\"```\"):\n        text = text.split(\"\\n\", 1)[1] if\
+          \ \"\\n\" in text else \"\"\n        if text.rstrip().endswith(\"```\"):\n\
+          \            text = text.rstrip()[:-3]\n        text = text.strip()\n\n\
+          \    errors = []\n    test_cases = []\n\n    try:\n        data = json.loads(text)\n\
+          \    except json.JSONDecodeError as e:\n        data = None\n        errors.append(f\"\
+          Невалидный JSON: {e.msg} (строка {e.lineno}, столбец {e.colno})\")\n\n \
+          \   if data is not None:\n        if not isinstance(data, dict) or \"test_cases\"\
+          \ not in data:\n            errors.append('Нет ключа \"test_cases\" на верхнем\
+          \ уровне')\n        elif not isinstance(data[\"test_cases\"], list) or len(data[\"\
+          test_cases\"]) == 0:\n            errors.append('\"test_cases\" должен быть\
+          \ непустым массивом')\n        else:\n            test_cases = data[\"test_cases\"\
+          ]\n            for i, tc in enumerate(test_cases, start=1):\n          \
+          \      if not isinstance(tc, dict):\n                    errors.append(f\"\
+          Тест-кейс №{i}: не является объектом\")\n                    continue\n\
+          \                for field, field_type in required.items():\n          \
+          \          if field not in tc:\n                        errors.append(f\"\
+          Тест-кейс №{i}: нет поля \\\"{field}\\\"\")\n                    elif not\
+          \ isinstance(tc[field], field_type):\n                        type_name\
+          \ = \"массив\" if field_type is list else \"строка\"\n                 \
+          \       errors.append(f\"Тест-кейс №{i}: поле \\\"{field}\\\" должно быть\
+          \ типа {type_name}\")\n\n    is_valid = len(errors) == 0\n\n    return {\n\
+          \        \"is_valid\": is_valid,\n        \"error_message\": \"\\n\".join(errors),\n\
+          \        \"test_cases_count\": len(test_cases) if is_valid else 0,\n   \
+          \     \"test_cases\": test_cases if is_valid else [],\n    }"
+        code_language: python3
+        outputs:
+          error_message:
+            children: null
+            type: string
+          is_valid:
+            children: null
+            type: boolean
+          test_cases:
+            children: null
+            type: array[object]
+          test_cases_count:
+            children: null
+            type: number
+        selected: false
+        title: Validate JSON
+        type: code
+        variables:
+        - value_selector:
+          - '1796497174781'
+          - text
+          value_type: string
+          variable: llm_output
+      height: 51
+      id: '1796498481007'
+      position:
+        x: 2177.227450457182
+        y: 422.2952387640108
+      positionAbsolute:
+        x: 2177.227450457182
+        y: 422.2952387640108
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 600a6180-90b8-4f4d-be64-571393401856
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1796498481007'
+            - is_valid
+          logical_operator: and
+        selected: false
+        title: Is JSON Valid?
+        type: if-else
+      height: 123
+      id: '1796501023358'
+      position:
+        x: 2470.8184864783516
+        y: 408
+      positionAbsolute:
+        x: 2470.8184864783516
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796310652415'
+          - pii_notice
+          value_type: string
+          variable: pii_notice
+        - value_selector:
+          - '1796498481007'
+          - test_cases
+          value_type: array[object]
+          variable: test_cases
+        - value_selector:
+          - '1796498481007'
+          - test_cases_count
+          value_type: number
+          variable: test_cases_count
+        selected: false
+        title: Final Test Cases
+        type: end
+      height: 140
+      id: '1796501767447'
+      position:
+        x: 2779.2666996245525
+        y: 364.9999982647788
+      positionAbsolute:
+        x: 2779.2666996245525
+        y: 364.9999982647788
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796498481007'
+          - error_message
+          value_type: string
+          variable: error_message
+        - value_selector:
+          - '1796497174781'
+          - text
+          value_type: string
+          variable: raw_output
+        selected: false
+        title: JSON Error
+        type: end
+      height: 114
+      id: '1796501804580'
+      position:
+        x: 2779.2666996245525
+        y: 548.9999985952971
+      positionAbsolute:
+        x: 2779.2666996245525
+        y: 548.9999985952971
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -849.9916629157724
+      y: -136.600084961446
+      zoom: 2
+  rag_pipeline_variables: []
